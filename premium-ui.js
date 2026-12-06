@@ -1,3 +1,4 @@
+
 /* SLAY MOTO — Premium Interface */
 (function () {
   'use strict';
@@ -101,6 +102,16 @@
 
     $('#slayDeviceLabel').textContent =
       window.SLAY_DEVICE_ID || 'Unavailable';
+
+    // Fix direct hash navigation after the section is created.
+    if (window.location.hash === '#slayPremium') {
+      requestAnimationFrame(() => {
+        section.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    }
 
     section.addEventListener('click', event => {
       const card = event.target.closest('[data-premium-feature]');
@@ -378,8 +389,40 @@
     openMembership(event.detail?.feature);
   });
 
+  // Scroll to the dynamically created Premium section.
+  function scrollToPremium() {
+    const section = $('#slayPremium');
+    if (!section) return;
+
+    requestAnimationFrame(() => {
+      section.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  }
+
   function init() {
     createInterface();
+
+    // Handle direct links ending in #slayPremium.
+    if (window.location.hash === '#slayPremium') {
+      scrollToPremium();
+    }
+
+    // Handle hash changes while the page is already open.
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#slayPremium') {
+        scrollToPremium();
+      }
+    });
+
+    // Handle clicks on desktop and mobile Premium navigation links.
+    document.querySelectorAll('a[href="#slayPremium"]').forEach(link => {
+      link.addEventListener('click', () => {
+        requestAnimationFrame(scrollToPremium);
+      });
+    });
   }
 
   if (document.readyState === 'loading') {
