@@ -1,4 +1,4 @@
-/* SLAY MOTO — Premium UI */
+/* SLAY RACING — Premium UI */
 
 :root {
   --slay-tiffany: #72e0d2;
@@ -11,6 +11,7 @@
 
 .slay-premium {
   width: min(1200px, calc(100% - 40px));
+  scroll-margin-top: 28px;
   margin: 100px auto;
   color: #f3f8f8;
 }
