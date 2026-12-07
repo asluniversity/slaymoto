@@ -1,97 +1,103 @@
-const CACHE = 'slay-moto-v17';
 
-const CORE = [
+/* =====================================================
+   SLAY RACING — SERVICE WORKER
+   ===================================================== */
+
+const CACHE_NAME = 'slay-racing-v26';
+
+const CORE_FILES = [
   './',
   './index.html',
   './styles.css',
   './premium.css',
-
-  './app.js',
-  './guidance.js',
-  './shape.js',
-  './pro.js',
-  './drag.js',
-  './welcome.js',
-  './Conditions.js',
-  './Records.js',
-  './share.js',
-  './units.js',
-  './cockpit.js',
-  './gate.js',
-
-  './device-id.js',
-  './storage.js',
-  './subscription.js',
-  './access-control.js',
-  './premium-ui.js',
-
-  './manifest.webmanifest',
-  './assets/logo.png',
-  './assets/hero.webp',
-  './assets/car1.webp',
-  './assets/car2.webp',
-  './assets/hoodie.webp',
-  './assets/paddock.webp'
+  './manifest.webmanifest'
 ];
+
+/* INSTALL */
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE)
-      .then(async cache => {
-        await Promise.all(
-          CORE.map(async path => {
-            try {
-              await cache.add(path);
-            } catch (error) {
-              console.warn('Cache item skipped:', path);
-            }
-          })
-        );
-      })
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(CORE_FILES))
       .then(() => self.skipWaiting())
   );
 });
 
+/* ACTIVATE */
+
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
+    caches.keys().then(keys => {
+      return Promise.all(
         keys
-          .filter(key => key !== CACHE)
+          .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+      );
+    }).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
+/* FETCH */
 
-  if (
-    event.request.method !== 'GET' ||
-    url.origin !== self.location.origin
-  ) {
+self.addEventListener('fetch', event => {
+  const request = event.request;
+
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  // Only handle same-origin requests.
+  if (url.origin !== self.location.origin) return;
+
+  // HTML navigation: network first.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          const copy = response.clone();
+
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(
+              request,
+              copy
+            ));
+
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match(request)
+          ) || (
+            await caches.match('./index.html')
+          );
+        })
+    );
+
     return;
   }
 
+  // Other files: network first, cache fallback.
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then(response => {
-        if (response.ok) {
+        if (
+          response &&
+          response.status === 200 &&
+          response.type === 'basic'
+        ) {
           const copy = response.clone();
 
-          caches.open(CACHE).then(cache => {
-            cache.put(event.request, copy);
-          });
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(
+              request,
+              copy
+            ));
         }
 
         return response;
       })
-      .catch(() =>
-        caches.match(event.request)
-          .then(response =>
-            response || caches.match('./index.html')
-          )
-      )
+      .catch(async () => {
+        return await caches.match(request);
+      })
   );
 });
