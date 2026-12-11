@@ -25,6 +25,29 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
   <link rel="stylesheet" href="styles.css?v=26">
   <link rel="stylesheet" href="premium.css?v=3">
 <script>window.SLAY_CONTACT={email:"",instagram:"",telegram:"",whatsapp:"",website:""};</script>
+
+<style id="slay-profile-layer-css">
+:root{--slay-tiffany:#55d6d0;--slay-tiffany-soft:rgba(85,214,208,.14)}
+#slayProfileGate[hidden]{display:none!important}
+#slayProfileGate{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:rgba(2,6,10,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#slayProfileGate .sp-card{width:min(100%,520px);max-height:min(92dvh,780px);overflow:auto;border:1px solid rgba(85,214,208,.32);border-radius:26px;background:linear-gradient(145deg,#101923,#070c12 72%);box-shadow:0 28px 100px rgba(0,0,0,.62),0 0 45px rgba(85,214,208,.08);padding:clamp(22px,5vw,38px);color:#f4f8fa}
+#slayProfileGate .sp-mark{font-size:11px;letter-spacing:.28em;color:var(--slay-tiffany);font-weight:800}
+#slayProfileGate h2{font-size:clamp(27px,6vw,38px);line-height:1.05;margin:14px 0 10px;letter-spacing:-.04em}
+#slayProfileGate .sp-desc{color:#9eabb7;line-height:1.65;font-size:14px;margin:0 0 24px}
+#slayProfileGate .sp-field{display:block;margin:16px 0}
+#slayProfileGate .sp-field span{display:block;color:#b9c7d0;font-size:11px;letter-spacing:.13em;font-weight:800;margin:0 0 8px}
+#slayProfileGate input,#slayProfileGate select{width:100%;height:52px;border-radius:13px;border:1px solid #293844;background:#0a1118;color:#f5fbfc;padding:0 14px;font:inherit;outline:none}
+#slayProfileGate input:focus,#slayProfileGate select:focus{border-color:var(--slay-tiffany);box-shadow:0 0 0 3px rgba(85,214,208,.12)}
+#slayProfileGate .sp-types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#slayProfileGate .sp-type{height:48px;border-radius:12px;border:1px solid #293844;background:#0a1118;color:#b8c5cc;font-weight:800;letter-spacing:.08em}
+#slayProfileGate .sp-type[aria-pressed="true"]{border-color:var(--slay-tiffany);background:var(--slay-tiffany-soft);color:var(--slay-tiffany)}
+#slayProfileGate .sp-submit{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:var(--slay-tiffany);color:#041012;font-weight:900;letter-spacing:.12em;cursor:pointer}
+#slayProfileGate .sp-note{font-size:11px;color:#71818d;line-height:1.55;margin:15px 0 0}
+#slayProfileOpen{cursor:pointer}
+#slayProfileOpen.has-profile{border:1px solid var(--slay-tiffany)!important;color:var(--slay-tiffany)!important}
+@media(max-width:520px){#slayProfileGate{padding:10px}#slayProfileGate .sp-card{border-radius:20px;padding:22px}}
+</style>
+
 </head>
 <body>
   <div class="app-shell">
@@ -37,7 +60,7 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
         <div class="unit-toggle" role="group" aria-label="Speed units"><button data-unit="kmh">KM/H</button><button data-unit="mph">MPH</button></div>
         <span class="gps-status" title="GPS status"><i id="gpsDot"></i><span id="gpsLabel">GPS NOT CONNECTED</span></span>
         <button class="icon-button" id="installBtn" hidden aria-label="Install app">↓</button>
-        <button class="avatar" aria-label="Profile">R</button>
+        <button class="avatar" id="slayProfileOpen" aria-label="Open rider profile">R</button>
       </div>
     </header>
     <nav class="nav-m" aria-label="Sections"><a href="#rideSection">RIDE</a><a href="#raceSection">RACE</a><a href="#dragSection">DRAG</a><a href="#copilotSection">CO-PILOT</a><a href="#slayPremium">PREMIUM</a><button type="button" id="moreBtn" aria-haspopup="true">MORE</button></nav>
@@ -219,7 +242,7 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
           <span class="section-note">ASSISTIVE GUIDANCE</span>
         </div>
         <div class="guidance-grid legend">
-          <article class="guidance-card"><i class="dot" style="--c:#4fd18b"></i><div><h3>Green · Speed OK</h3><p>Your speed fits the road ahead. Stay smooth and keep your line.</p></div></article>
+          <article class="guidance-card"><i class="dot" style="--c:#38bdf8"></i><div><h3>Green · Speed OK</h3><p>Your speed fits the road ahead. Stay smooth and keep your line.</p></div></article>
           <article class="guidance-card"><i class="dot" style="--c:#e7d25b"></i><div><h3>Yellow · Ease off</h3><p>You are a little fast for what is coming. Roll off the throttle.</p></div></article>
           <article class="guidance-card"><i class="dot" style="--c:#e58b52"></i><div><h3>Orange · Slow down</h3><p>Too fast for the next section. Voice and vibration alert you.</p></div></article>
           <article class="guidance-card"><i class="dot" style="--c:#e5554f"></i><div><h3>Red · Corner ahead</h3><p>A sharp bend is coming. Bring your speed right down before you reach it.</p></div></article>
@@ -315,5 +338,99 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
   <script src="subscription.js?v=3"></script>
   <script src="access-control.js?v=3"></script>
   <script src="premium-ui.js?v=3"></script>
+
+<div id="slayProfileGate" hidden>
+  <section class="sp-card" role="dialog" aria-modal="true" aria-labelledby="slayProfileTitle">
+    <div class="sp-mark">SLAY RACING · RIDER ID</div>
+    <h2 id="slayProfileTitle">Set up your profile.</h2>
+    <p class="sp-desc">Before entering the platform, tell us what to call you and which vehicle you ride or drive. You can update these details later.</p>
+    <form id="slayProfileForm">
+      <label class="sp-field"><span>YOUR NAME</span><input id="slayProfileName" name="name" maxlength="32" autocomplete="name" placeholder="Enter your name" required></label>
+      <div class="sp-field"><span>YOUR PRIMARY VEHICLE</span>
+        <div class="sp-types">
+          <button class="sp-type" type="button" data-profile-type="motorcycle" aria-pressed="true">MOTORCYCLE</button>
+          <button class="sp-type" type="button" data-profile-type="car" aria-pressed="false">CAR</button>
+        </div>
+      </div>
+      <label class="sp-field"><span>BRAND</span><input id="slayProfileBrand" name="brand" maxlength="32" placeholder="e.g. Yamaha, BMW, Porsche" required></label>
+      <label class="sp-field"><span>MODEL</span><input id="slayProfileModel" name="model" maxlength="40" placeholder="e.g. R1, S1000RR, 911" required></label>
+      <button class="sp-submit" type="submit">ENTER SLAY RACING&nbsp; →</button>
+      <p class="sp-note">Your profile is saved in this browser for this preview. Secure multi-device accounts and server-side subscription enforcement can be connected in a later backend step.</p>
+    </form>
+  </section>
+</div>
+
+
+<script id="slay-profile-layer-js">
+(function(){
+  'use strict';
+  var KEY='slayRacingProfileV1';
+  var gate=document.getElementById('slayProfileGate');
+  var form=document.getElementById('slayProfileForm');
+  var openBtn=document.getElementById('slayProfileOpen');
+  var nameInput=document.getElementById('slayProfileName');
+  var brandInput=document.getElementById('slayProfileBrand');
+  var modelInput=document.getElementById('slayProfileModel');
+  var type='motorcycle';
+  if(!gate||!form)return;
+
+  function read(){
+    try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}
+  }
+  function valid(p){return !!(p&&p.name&&p.type&&p.brand&&p.model)}
+  function show(edit){
+    var p=read();
+    if(p){nameInput.value=p.name||'';brandInput.value=p.brand||'';modelInput.value=p.model||'';type=p.type||'motorcycle'}
+    else{form.reset();type='motorcycle'}
+    paintType();
+    gate.hidden=false;
+    document.body.style.overflow='hidden';
+    setTimeout(function(){(edit?nameInput:nameInput).focus()},40);
+  }
+  function hide(){
+    gate.hidden=true;
+    document.body.style.overflow='';
+  }
+  function paintType(){
+    gate.querySelectorAll('[data-profile-type]').forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-profile-type')===type));
+    });
+  }
+  function apply(p){
+    var initials=(p.name.trim().charAt(0)||'R').toUpperCase();
+    if(openBtn){openBtn.textContent=initials;openBtn.classList.add('has-profile');openBtn.title=p.name+' · '+p.brand+' '+p.model}
+    var setName=document.getElementById('setName');
+    if(setName)setName.value=p.name;
+    var dgVeh=document.getElementById('dgVeh');
+    if(dgVeh)dgVeh.value=(p.type==='car'?'Car':'Motorcycle');
+    document.querySelectorAll('[data-veh]').forEach(function(b){
+      var isCar=p.type==='car';
+      var key=b.getAttribute('data-veh');
+      b.classList.toggle('on',isCar?(key==='car'):(key==='moto'));
+      b.setAttribute('aria-pressed',String(isCar?(key==='car'):(key==='moto')));
+    });
+    document.dispatchEvent(new CustomEvent('slay:profile-updated',{detail:p}));
+  }
+  gate.querySelectorAll('[data-profile-type]').forEach(function(b){
+    b.addEventListener('click',function(){type=b.getAttribute('data-profile-type');paintType()});
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p={name:nameInput.value.trim(),type:type,brand:brandInput.value.trim(),model:modelInput.value.trim(),updatedAt:new Date().toISOString()};
+    if(!p.name||!p.brand||!p.model){form.reportValidity();return}
+    try{localStorage.setItem(KEY,JSON.stringify(p));localStorage.setItem('slayMotoName',p.name);localStorage.setItem('slayMotoVehicle',p.type==='car'?'car':'moto')}
+    catch(err){alert('This browser could not save your profile. Please enable local storage and try again.');return}
+    apply(p);hide();
+  });
+  if(openBtn)openBtn.addEventListener('click',function(){show(true)});
+  var setName=document.getElementById('setName');
+  if(setName)setName.addEventListener('change',function(){
+    var p=read();if(p&&setName.value.trim()){p.name=setName.value.trim();localStorage.setItem(KEY,JSON.stringify(p));apply(p)}
+  });
+  var existing=read();
+  if(valid(existing)){apply(existing);hide()}else{show(false)}
+})();
+</script>
+
 </body>
 </html>
