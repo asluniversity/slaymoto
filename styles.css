@@ -356,3 +356,27 @@ footer a{color:inherit}
 [data-vehicle="car"] .copilot{grid-template-rows:auto auto minmax(0,1fr) auto}[data-vehicle="car"] .cp-speedrow{align-self:center}[data-vehicle="car"] .cp-speed b{font-size:clamp(110px,34vw,200px)}
 @media(max-width:850px){.about-grid{grid-template-columns:1fr}.cond,.about{margin:70px 0 30px}}
 [data-vehicle="car"] #cpSrc{display:none}
+
+/* SLAY RACING — Tiffany Blue Color Override */
+:root {
+  --slay-tiffany: #55d6d0;
+  --slay-blue: #38bdf8;
+}
+
+/* Best lap highlight */
+.laps li.best {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #38bdf8 !important;
+}
+
+/* Route guidance highlights */
+.ra[data-l="g"].on {
+  background: rgba(56, 189, 248, 0.14) !important;
+}
+
+/* Green accents and highlights */
+[style*="#4fd18b"],
+[style*="79,209,139"] {
+  color: #38bdf8 !important;
+  border-color: #38bdf8 !important;
+}
