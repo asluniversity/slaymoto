@@ -1,9 +1,8 @@
-
 /* =====================================================
    SLAY RACING — SERVICE WORKER
    ===================================================== */
 
-const CACHE_NAME = 'slay-racing-v26';
+const CACHE_NAME = 'slay-racing-v27';
 
 const CORE_FILES = [
   './',
