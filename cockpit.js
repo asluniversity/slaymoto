@@ -3,9 +3,9 @@
 const q=id=>document.getElementById(id),D=Math.PI/180,cx=150,cy=150,r=118;
 const pt=(a,rr)=>[cx+rr*Math.sin(a*D),cy-rr*Math.cos(a*D)],f=n=>n.toFixed(1);
 const C={g:'#38bdf8',y:'#e7d25b',o:'#e58b52',r:'#e5554f'};
-let MAX=280,MI=10,LS=40,disp=0,arcCol=C.g,tgt=null,lastN='',lastA=-999;
+let MAX=300,MI=10,LS=50,disp=0,arcCol=C.g,tgt=null,lastN='',lastA=-999;
 const ang=v=>Math.max(0,Math.min(MAX,v))*240/MAX-120;
-function build(){const m=SlayUnits.isMph();MAX=m?180:280;MI=m?5:10;LS=m?20:40;const A=pt(-120,r),B=pt(120,r);
+function build(){const m=SlayUnits.isMph();MAX=m?190:300;MI=m?5:10;LS=m?20:50;const A=pt(-120,r),B=pt(120,r);
   let s=`<svg viewBox="22 16 256 212" role="img" aria-label="Speedometer"><path d="M${f(A[0])} ${f(A[1])}A${r} ${r} 0 1 1 ${f(B[0])} ${f(B[1])}" stroke="#222a31" stroke-width="10" fill="none"/><path id="ckArc" d="" stroke="${arcCol}" stroke-width="10" fill="none"/>`;
   for(let v=0;v<=MAX;v+=MI){const mj=v%(MI*2)===0,a=ang(v),P=pt(a,r-10),Q=pt(a,r-10-(mj?14:7));s+=`<line x1="${f(P[0])}" y1="${f(P[1])}" x2="${f(Q[0])}" y2="${f(Q[1])}" stroke="${mj?'#fff':'#6b7782'}" stroke-width="${mj?2:1}"/>`;}
   for(let v=0;v<=MAX;v+=LS){const T=pt(ang(v),r-38);s+=`<text x="${f(T[0])}" y="${f(T[1]+4)}" fill="#d5dbe0" font-size="13" text-anchor="middle" font-family="sans-serif">${v}</text>`;}
