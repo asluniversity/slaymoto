@@ -34,7 +34,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close();}
 if(!localStorage.getItem('slayMotoWelcome')&&!/^#[cr]=/.test(location.hash))setTimeout(()=>open(0),1300);
 /* mobile "More" menu */
 const sh=document.createElement('div');sh.id='moreSheet';sh.className='sheet';sh.hidden=true;
-sh.innerHTML='<a href="#recordsSection">RECORDS</a><a href="#condSection">ROAD &amp; WEATHER</a><a href="#aboutSection">ABOUT &amp; CONTACT</a><button type="button" id="moreTour">TAKE THE TOUR</button>';document.body.appendChild(sh);
+sh.innerHTML='<a href="#recordsSection">RECORDS</a><a href="#aboutSection">ABOUT &amp; CONTACT</a><button type="button" id="moreTour">TAKE THE TOUR</button>';document.body.appendChild(sh);
 q('moreBtn').onclick=e=>{e.stopPropagation();sh.hidden=!sh.hidden;};
 document.addEventListener('click',e=>{if(!sh.hidden&&!(e.target.closest&&e.target.closest('#moreSheet,#moreBtn')))sh.hidden=true;});
 sh.addEventListener('click',e=>{if(e.target.closest('a'))sh.hidden=true;if(e.target.id==='moreTour'){sh.hidden=true;open(0);}});
