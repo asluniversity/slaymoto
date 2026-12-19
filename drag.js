@@ -83,8 +83,13 @@ function finish(){if(S.st!=='run')return;S.st='done';stop();show();const L=S.pts
   status('FINISHED — '+(S.sp[1]?SPL[1][0].toUpperCase()+' IN '+(S.sp[1].t/1000).toFixed(2)+' S':'TOP '+Math.round(SlayUnits.spd(S.vmax))+' '+SlayUnits.sl().toUpperCase()));
   q('dgArm').disabled=false;q('dgArm').textContent='ARM AGAIN';q('dgReset').disabled=false;q('dgReset').textContent='RESET';hist();showImg(rec);}
 function path(r){return (r.pts||[]).filter(p=>p[3]).map(p=>[p[3],p[4],p[1]]);}
+function dth(r){const P=path(r);if(window.SlayShape&&P.length>1){const u=SlayShape.thumb(P,96,66);if(u)return u;}
+  const pts=(r.pts||[]).filter(p=>p[1]!=null);if(pts.length<2)return '';
+  const c=document.createElement('canvas');c.width=192;c.height=132;const g=c.getContext('2d');g.fillStyle='rgba(56,189,248,.07)';g.fillRect(0,0,192,132);
+  const T=pts[pts.length-1][0]||1,V=Math.max(10,...pts.map(p=>p[1]));g.strokeStyle='#38bdf8';g.lineWidth=5;g.lineJoin='round';g.beginPath();
+  pts.forEach((p,i)=>{const x=14+p[0]/T*164,y=118-p[1]/V*104;i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();return c.toDataURL('image/png');}
 function hist(){const l=JSON.parse(localStorage.getItem('slayMotoDrag')||'[]');
-  q('dgHist').innerHTML=l.map((r,i)=>`<div class="rh" data-i="${i}" tabindex="0">${window.SlayShape?`<img class="rh-th" alt="" src="${SlayShape.thumb(path(r))}">`:''}<div class="rh-m"><b>${r.sp[1]?r.sp[1][0].toFixed(2)+' s · '+((r.lb&&r.lb[1])||'0–100 km/h'):'top '+Math.round(SlayUnits.spd(r.vmax))+' '+SlayUnits.sl()}</b><span>${r.sp[6]?'1/4 mi '+r.sp[6][0].toFixed(2)+' s · ':''}${r.veh} · ${new Date(r.date).toLocaleDateString()}</span></div></div>`).join('');}
+  q('dgHist').innerHTML=l.length?l.map((r,i)=>{const th=dth(r);return `<div class="rh" data-i="${i}" tabindex="0">${th?`<img class="rh-th" alt="" src="${th}">`:''}<div class="rh-m"><b>${r.sp[1]?r.sp[1][0].toFixed(2)+' s · '+((r.lb&&r.lb[1])||'0–100 km/h'):'top '+Math.round(SlayUnits.spd(r.vmax))+' '+SlayUnits.sl()}</b><span>${r.sp[6]?'1/4 mi '+r.sp[6][0].toFixed(2)+' s · ':''}${r.veh} · ${new Date(r.date).toLocaleString()}</span></div></div>`;}).join(''):'<div class="empty-state">Your completed drag runs will appear here. Tap a run to see its record image.</div>';}
 function img(r){const W=1080,H=1900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle='#05080d';g.fillRect(0,0,W,H);g.fillStyle='#38bdf8';g.font='700 40px sans-serif';g.fillText('SLAY RACING · DRAG RECORD',60,90);
   if(!window.__noLogo&&typeof LOGO!=='undefined'&&LOGO.complete&&LOGO.naturalWidth){const lw=72*LOGO.naturalWidth/LOGO.naturalHeight;g.drawImage(LOGO,W-60-lw,40,lw,72);}
@@ -111,3 +116,5 @@ q('dgHist').onclick=e=>{const d=e.target.closest('.rh');if(d)showImg(JSON.parse(
 q('dgArm').onclick=arm;q('dgReset').onclick=reset;document.querySelectorAll('#dgMode [data-m]').forEach(b=>b.onclick=()=>{if(['arming','ready','run','cd'].includes(S.st))return;setMode(b.dataset.m);});setMode(MODE);hist();setV(0);
 window.__slayDrag={fix:onFix,S,setMode,countdown};
 })();
+
+;(()=>{const b=document.getElementById('dgClear');if(b)b.onclick=()=>{if(confirm('Clear all saved drag runs from this device?')){try{localStorage.removeItem('slayMotoDrag');}catch(e){}document.getElementById('dgHist').innerHTML='<div class="empty-state">Your completed drag runs will appear here. Tap a run to see its record image.</div>';}};window.addEventListener('load',()=>{try{hist();}catch(e){}});})();
