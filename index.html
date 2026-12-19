@@ -22,7 +22,7 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <link rel="stylesheet" href="premium.css?v=3">
 <script>window.SLAY_CONTACT={email:"",instagram:"",telegram:"",whatsapp:"",website:""};</script>
 
@@ -167,6 +167,11 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
         </div>
       </section>
 
+      <section class="history-section">
+        <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Recent rides.</h2></div><button class="text-btn" id="clearHistoryBtn">CLEAR HISTORY</button></div>
+        <div id="historyList" class="history-list"><div class="empty-state">Your completed rides will appear here.</div></div>
+      </section>
+
       <section class="race" id="raceSection">
         <div class="section-heading"><div><p class="eyebrow">RACE MODE</p><h2>Set the line. Count the laps.</h2></div><span class="section-note">CLOSED CIRCUITS &amp; TRACK DAYS ONLY</span></div>
         <div class="race-grid">
@@ -203,10 +208,10 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
             <label class="dg-veh">VEHICLE <select id="dgVeh"><option>Motorcycle</option><option>Car</option></select></label>
             <div class="dg-actions"><button class="primary-btn" id="dgArm">ARM</button><button class="secondary-btn" id="dgReset" disabled>RESET</button></div>
             <div class="dg-table" id="dgTable"></div>
-            <div id="dgHist"></div>
             <p class="legal">How it works: press ARM and stand still until it says READY. Pick AUTO START (the clock starts the moment GPS sees you move) or 3 · 2 · 1 COUNTDOWN (you hear the count, then go; reaction time is approximate). Use only on a closed drag strip or track, never on public roads. Timing is from GPS speed, so expect about ±0.2 s on 0–100. A clear view of the sky helps.</p>
           </div>
         </div>
+        <div class="dg-history"><div class="section-heading"><div><p class="eyebrow">YOUR RUNS</p><h2>Recent drags.</h2></div><button class="text-btn" id="dgClear">CLEAR HISTORY</button></div><div id="dgHist" class="dg-hist"></div></div>
       </section>
 
       <section class="records" id="recordsSection">
@@ -254,10 +259,6 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
 
       <section class="cta"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Start your first lap.</h2><p>Open the ride console, allow location, tap start, and let SLAY RACING handle the rest.</p></div><a class="primary-btn" id="ctaStart" href="#rideSection">GO TO RIDE CONSOLE <span>↓</span></a></section>
 
-      <section class="history-section">
-        <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Recent rides.</h2></div><button class="text-btn" id="clearHistoryBtn">CLEAR HISTORY</button></div>
-        <div id="historyList" class="history-list"><div class="empty-state">Your completed rides will appear here.</div></div>
-      </section>
     </main>
 
     <section class="about" id="aboutSection">
@@ -319,18 +320,18 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="units.js?v=27"></script>
-  <script src="guidance.js?v=27"></script>
-  <script src="app.js?v=27"></script>
-  <script src="shape.js?v=27"></script>
-  <script src="pro.js?v=27"></script>
-  <script src="drag.js?v=27"></script>
-  <script src="share.js?v=27"></script>
-  <script src="Records.js?v=27"></script>
-  <script src="Conditions.js?v=27"></script>
-  <script src="welcome.js?v=27"></script>
-  <script src="cockpit.js?v=27"></script>
-  <script src="gate.js?v=27"></script>
+  <script src="units.js?v=28"></script>
+  <script src="guidance.js?v=28"></script>
+  <script src="app.js?v=28"></script>
+  <script src="shape.js?v=28"></script>
+  <script src="pro.js?v=28"></script>
+  <script src="drag.js?v=28"></script>
+  <script src="share.js?v=28"></script>
+  <script src="Records.js?v=28"></script>
+  <script src="Conditions.js?v=28"></script>
+  <script src="welcome.js?v=28"></script>
+  <script src="cockpit.js?v=28"></script>
+  <script src="gate.js?v=28"></script>
 
   <!-- SLAY RACING device identity, local storage and premium access -->
   <script src="device-id.js?v=3"></script>
