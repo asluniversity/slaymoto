@@ -2,7 +2,7 @@
    SLAY RACING — SERVICE WORKER
    ===================================================== */
 
-const CACHE_NAME = 'slay-racing-v27';
+const CACHE_NAME = 'slay-racing-v28';
 
 const CORE_FILES = [
   './',
