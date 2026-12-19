@@ -418,3 +418,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(orientation:landscape) and (min-height:521px) and (max-width:1000px){
   .cockpit{max-width:none}.ck-dial svg{max-width:min(430px,60vh)}
 }
+
+/* ---- v28: recent rides under Ride, recent drags under Drag ---- */
+.history-section{padding:26px 0 40px}
+.history-item{gap:14px;cursor:pointer}.history-item .hi-th{width:96px;height:66px;border-radius:10px;flex:none;border:1px solid var(--line)}
+.history-item .hi-m{flex:1;min-width:0}
+.dg-history{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.dg-hist{display:grid;gap:8px}
+.dg-hist .rh{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(16,26,36,.9),rgba(11,17,24,.9));cursor:pointer;gap:14px}
+.dg-hist .rh-th{width:96px;height:66px}
+.dg-hist .rh-m b{font-size:15px}
+@media(max-width:520px){.history-item{align-items:center;flex-direction:row}.history-item .hi-th{width:76px;height:54px}.history-item .history-metrics{gap:6px 12px;flex-wrap:wrap}.dg-hist .rh-th{width:76px;height:54px}}
