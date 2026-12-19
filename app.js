@@ -103,9 +103,10 @@ function endRide(){
   $('rideState').classList.remove('active');$('rideState').innerHTML='<i></i> RIDE SAVED';$('mapHint').textContent='Ride saved on this device';
   setGps(false,'GPS NOT CONNECTED');renderHistory();updateStats();releaseLock();Guide.reset();showRideImage(ride);
 }
+function rth(r){try{const P=(r.points||[]).map(p=>[p.lat,p.lng,p.v]);const u=window.SlayShape&&P.length>1?SlayShape.thumb(P,96,66):'';return u?`<img class="rh-th hi-th" alt="" src="${u}">`:'';}catch(e){return '';}}
 function renderHistory(){
   const rides=JSON.parse(localStorage.getItem('slayMotoRides')||'[]');
-  $('historyList').innerHTML=rides.length?rides.map((r,i)=>`<article class="history-item" data-i="${i}" tabindex="0"><div><strong>Ride ${String(rides.length-i).padStart(2,'0')}</strong><small>${new Date(r.date).toLocaleString()}</small></div><div class="history-metrics"><span>${SlayUnits.dist(r.distance)}</span><span>${formatTime(r.elapsed)}</span><span>${Math.round(SlayUnits.spd(r.max||0))} ${SlayUnits.sl()} max</span></div></article>`).join(''):'<div class="empty-state">Your completed rides will appear here.</div>';
+  $('historyList').innerHTML=rides.length?rides.map((r,i)=>`<article class="history-item" data-i="${i}" tabindex="0">${rth(r)}<div class="hi-m"><strong>Ride ${String(rides.length-i).padStart(2,'0')}</strong><small>${new Date(r.date).toLocaleString()}</small></div><div class="history-metrics"><span>${SlayUnits.dist(r.distance)}</span><span>${formatTime(r.elapsed)}</span><span>${Math.round(SlayUnits.spd(r.max||0))} ${SlayUnits.sl()} max</span></div></article>`).join(''):'<div class="empty-state">Your completed rides will appear here.</div>';
 }
 function locateMe(){
   if(!navigator.geolocation){alert('GPS is not supported.');return;}
@@ -142,7 +143,7 @@ $('startBtn').addEventListener('click',startRide);$('pauseBtn').addEventListener
 $('locateBtn').addEventListener('click',locateMe);$('clearRouteBtn').addEventListener('click',()=>{Guide.clear();if(state.route){state.map.removeLayer(state.route);state.route=null;}});
 $('planBtn').addEventListener('click',openPlanner);$('closeModal').addEventListener('click',()=>$('routeModal').hidden=true);$('cancelPlan').addEventListener('click',()=>$('routeModal').hidden=true);$('findRoute').addEventListener('click',findRoute);
 $('clearHistoryBtn').addEventListener('click',()=>{if(confirm('Clear all saved rides from this device?')){localStorage.removeItem('slayMotoRides');renderHistory();}});
-initMap();renderHistory();updateStats();registerPwa();
+initMap();renderHistory();updateStats();registerPwa();window.addEventListener('load',renderHistory);
 
 /* ---- v2 additions ---- */
 function getOrigin(){return state.lastFix?Promise.resolve([state.lastFix.lat,state.lastFix.lng]):new Promise(res=>navigator.geolocation.getCurrentPosition(p=>res([p.coords.latitude,p.coords.longitude]),()=>res(null),{enableHighAccuracy:true,timeout:15000}));}
